@@ -31,11 +31,24 @@ def countries():
     return "".join(paths)
 
 
+def archipelagos():
+    # Natural Earth's 110m geometry omits small islands; mark group locations.
+    groups = [("HOÀNG SA", 111.6, 16.5), ("TRƯỜNG SA", 114.3, 10.5)]
+    markers = []
+    for name, lon, lat in groups:
+        x, y = project(lon, lat)
+        markers.append(f'<g><circle cx="{x:.1f}" cy="{y:.1f}" r="3" '
+                       f'fill="#fff2d7" stroke="#161616" stroke-width="1.2"/>'
+                       f'<text x="{x + 12:.1f}" y="{y + 4:.1f}">{name}</text></g>')
+    return "".join(markers)
+
+
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
-<title id="title">Europe and Vietnam</title>
-<desc id="desc">A single regional map of Europe and Asia using Natural Earth country boundaries and an equirectangular projection. United Kingdom, Germany, Poland, Czechia, Austria, Slovakia and Vietnam are highlighted.</desc>
+<title id="title">TH Entertainment markets</title>
+<desc id="desc">Bản đồ kết nối Anh, Đức, Ba Lan, Séc, Áo, Slovakia và Việt Nam, với dấu vị trí và nhãn quần đảo Hoàng Sa, Trường Sa. Ranh giới nền từ Natural Earth.</desc>
 <g stroke="#16161645" stroke-width=".8" stroke-linejoin="round">{countries()}</g>
-<g fill="none" stroke="#161616" stroke-width="1.2"><path d="M186 144 L140 208 H58"/><path d="M762 342 L812 304 H912"/></g>
-<g fill="#161616" font-family="sans-serif" font-size="17" font-weight="600"><text x="58" y="199">Europe</text><text x="826" y="295">Vietnam</text></g>
+<g fill="none" stroke="#161616" stroke-width="1"><path d="M108 126 L74 102 H28"/><path d="M180 144 L180 106 H140"/><path d="M234 138 L248 105 H270"/><path d="M210 151 L236 175 H278"/><path d="M200 165 L176 190 H128"/><path d="M237 158 L270 188 H326"/><path d="M768 354 L810 322 H900"/></g>
+<g fill="#161616" font-family="sans-serif" font-size="12" font-weight="700"><text x="28" y="98">ANH</text><text x="140" y="102">ĐỨC</text><text x="270" y="101">BA LAN</text><text x="278" y="179">SÉC</text><text x="128" y="204">ÁO</text><text x="326" y="192">SLOVAKIA</text><text x="810" y="317">VIỆT NAM</text></g>
+<g fill="#161616" font-family="sans-serif" font-size="12" font-weight="700">{archipelagos()}</g>
 </svg>'''
 Path("templates/img/network-map.svg").write_text(svg, encoding="utf-8")
