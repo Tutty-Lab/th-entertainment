@@ -16,7 +16,7 @@
   document.documentElement.style.setProperty('--preview-accent', accents[key]);
   document.documentElement.style.setProperty('--glass-accent', accents[key]);
   const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet'; stylesheet.href = new URL('preview.css?v=tour-poster-1', base);
+  stylesheet.rel = 'stylesheet'; stylesheet.href = new URL('preview.css?v=market-type-1', base);
   document.head.append(stylesheet);
   document.body.classList.add('has-design-dock');
 

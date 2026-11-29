@@ -12,7 +12,7 @@ Run `npm run build`, then `python -m http.server 4173 --directory public`. Open 
 
 ## Markets panel
 
-All three concepts share a concert poster connecting Vietnam with six European markets. The panel uses local assets and a short scroll reveal, respecting reduced motion. No map services, SDKs or API keys are used.
+All three concepts share a typographic layout connecting Vietnam with six European markets. The panel uses a short scroll reveal, respecting reduced motion. No map services, SDKs or API keys are used.
 
 ## Review scope
 
@@ -30,4 +30,4 @@ Retain the approved template, move its contents to the site root, adjust relativ
 
 ## Color direction
 
-The YG-inspired palette now varies by concept: Monolith uses vivid orange `#FF662E`, Grain warm orange `#FF8B38`, and World Tour vermilion `#EF4023`. Each has matching light text accents, dark accents on paper, a concert poster and compact country list, and a solid accent artist-connection story. The preview switch matches the selected concept. Concert photography retains color. Display type uses `Archivo` / `Barlow Condensed`; body copy uses `Be Vietnam Pro` for Vietnamese support. Shared rules live in `templates/shared/color.css`.
+The YG-inspired palette now varies by concept: Monolith uses vivid orange `#FF662E`, Grain warm orange `#FF8B38`, and World Tour vermilion `#EF4023`. Each has matching light text accents, dark accents on paper, a typographic country list, and a solid accent artist-connection story. The preview switch matches the selected concept. Concert photography retains color. Display type uses `Archivo` / `Barlow Condensed`; body copy uses `Be Vietnam Pro` for Vietnamese support. Shared rules live in `templates/shared/color.css`.

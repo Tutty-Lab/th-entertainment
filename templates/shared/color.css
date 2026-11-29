@@ -125,19 +125,13 @@ body[data-concept=monolith] #events h2{font-size:clamp(40px,7vw,104px);font-weig
 #network .net span{font-size:9px;line-height:1.6}
 /* A flat market panel shared by all concepts. */
 body[data-concept] #network.ms{padding:48px 32px;background:var(--accent);color:var(--ink);border:0}
-.market-poster{max-width:1360px;margin:0 auto}
-.market-banner{position:relative;min-height:clamp(300px,42vw,560px);overflow:hidden;background:var(--ink)}
-.market-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(1.05) contrast(1.04)}
-.market-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.08) 70%),linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%);pointer-events:none}
-.market-banner-copy{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(22px,5vw,64px);z-index:1;color:#fff2d7}
-.market-banner-copy h2{margin:0;font:600 clamp(52px,11vw,164px)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.035em}
-.market-banner-copy h2 i{font-style:normal;color:var(--accent-text);font-size:.72em}
-.market-roster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:0;margin-top:18px}
-.market-roster span{min-width:0;padding:10px 14px 0 0;color:var(--ink);font:600 clamp(18px,2.3vw,32px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
-@media(prefers-reduced-motion:no-preference){
-  .market-banner img{transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-  .market-banner.in img{transform:scale(1)}
-}
+.market-field{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:clamp(28px,6vw,96px);max-width:1360px;margin:0 auto;padding:clamp(28px,5vw,72px);background:linear-gradient(120deg,var(--ink) 0 64%,var(--accent-deep) 64%);color:var(--paper);overflow:hidden}
+.market-field-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;align-content:center;min-height:clamp(220px,26vw,360px);font:600 clamp(54px,9vw,140px)/.8 'Barlow Condensed',sans-serif;letter-spacing:-.045em;text-transform:uppercase}
+.market-field-title span:last-child{color:var(--accent-text)}
+.market-field-title i{font-style:normal;color:var(--paper);font-size:.62em;line-height:1}
+.market-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:0 28px}
+.market-roster span{min-width:0;padding:16px 0;color:var(--paper);font:600 clamp(24px,3vw,44px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;transition:color .25s,transform .25s}
+.market-roster span:hover{color:var(--accent-text);transform:translateX(6px)}
 body[data-concept=tour] #tickets.sec{padding-block:64px}
 body[data-concept=tour] #tickets h2{margin-bottom:28px}
 body[data-concept=tour] #tickets .notice{border:0;border-top:1px solid var(--line);padding:20px 0 0;margin:24px 0 0;font-size:12px;line-height:1.8}
@@ -163,10 +157,11 @@ body[data-concept=tour] .info>div{padding:24px}
   #gallery .gal .ph{flex-basis:82%}
   #gallery .t{font-size:clamp(32px,9vw,64px)}
   body[data-concept] #network.ms{padding:32px 20px}
-  .market-banner{min-height:300px}
-  .market-banner-copy h2{font-size:clamp(52px,16vw,96px)}
+  .market-field{grid-template-columns:1fr;gap:18px;padding:24px 20px 28px;background:linear-gradient(160deg,var(--ink) 0 58%,var(--accent-deep) 58%)}
+  .market-field-title{min-height:160px;font-size:clamp(56px,17vw,96px)}
+  .market-field-title i{font-size:.55em}
   .market-roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin-top:12px}
-  .market-roster span{padding:8px 0 0;font-size:24px}
+  .market-roster span{padding:8px 0;font-size:26px}
   .ct{grid-template-columns:minmax(0,1fr);gap:32px}
   .ct .contact-form{padding:24px 16px;gap:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
