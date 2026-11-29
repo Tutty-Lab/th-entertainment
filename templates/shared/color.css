@@ -167,12 +167,11 @@ body[data-concept=tour] .info>div{padding:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
 }
 .site-footer{display:block!important;text-align:left;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:normal;padding:36px 32px 24px!important;background:var(--bg);color:var(--fg);border:0!important}
-.footer-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;padding-bottom:24px}
+.footer-main{padding-bottom:24px}
 .footer-identity{display:grid;gap:16px;min-width:0}.footer-identity p{max-width:440px;font-size:11px!important;line-height:1.9;letter-spacing:.06em!important;color:var(--fg)!important}
 .footer-brand{color:var(--accent-text);text-decoration:none;display:inline-block;width:fit-content;font:600 clamp(28px,4vw,52px)/1.15 'Barlow Condensed',sans-serif;letter-spacing:0;text-transform:uppercase}
-.footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px}.footer-links a{font:500 11px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:.1em;color:var(--fg);text-decoration:none}.footer-links a:hover{color:var(--accent-text)}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 32px;padding-top:8px;border:0;font:400 10px/1.6 'Be Vietnam Pro',sans-serif;color:var(--mut);letter-spacing:.05em}.footer-bottom p{margin:0}
 .footer-social{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--fg);font:500 12px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:normal;text-decoration:none}.footer-social svg{flex:none}.footer-social:hover{color:var(--accent-text)}
 body.has-design-dock>.site-footer{padding-bottom:100px!important}
 .site-footer p{margin:0}
-@media(max-width:760px){.site-footer{padding:32px 20px 22px!important}.footer-main{grid-template-columns:1fr;gap:20px}.footer-links{justify-content:flex-start;gap:24px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:760px){.site-footer{padding:32px 20px 22px!important}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
