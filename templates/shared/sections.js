@@ -77,10 +77,8 @@
       vision: `<section class="ms" id="vision"><div class="two"><div class="ph rv"><img src="${img(8)}"></div><div>
         <p class="quote">“Âm nhạc, nghệ thuật và trải nghiệm trực tiếp có sức mạnh kết nối các nền văn hóa, cộng đồng và thế hệ.”</p>
         <p class="lead">Trở thành một trong những thương hiệu tổ chức sự kiện và giải trí quốc tế có sức ảnh hưởng — được ghi nhận bởi sự sáng tạo, chất lượng sản xuất và mạng lưới kết nối xuyên quốc gia. Một nền tảng nơi nghệ sĩ phát triển, khán giả được kết nối và những chương trình đặc sắc được hiện thực hóa.</p></div></div></section>`,
-      network: `<section class="ms" id="network"><div class="network-layout">
-        <div class="network-copy"><h2 class="t">Châu Âu<br><em>Việt Nam</em></h2><p class="lead">Kết nối nghệ sĩ, khán giả và năng lực sản xuất để hiện thực hóa những sân khấu xuyên biên giới</p></div>
-        <figure class="geographic-map rv"><img src="../img/network-map.svg" width="1200" height="570" alt="Bản đồ thế giới với Việt Nam được tô cam và bản đồ chi tiết châu Âu đánh dấu Anh, Đức, Ba Lan, Séc, Áo, Slovakia" loading="lazy"><figcaption><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></figcaption></figure>
-        </div><ul class="market-list" aria-label="Các quốc gia kết nối">${["Séc","Đức","Ba Lan","Anh","Áo","Slovakia","Việt Nam"].map(name=>`<li>${name}</li>`).join("")}</ul></section>`,
+      network: `<section class="ms" id="network" aria-label="Mạng lưới quốc tế">
+        <figure class="geographic-map rv"><img src="../img/network-map.svg?v=single-world" width="1200" height="500" alt="Bản đồ thế giới đánh dấu Anh, Đức, Ba Lan, Séc, Áo, Slovakia và Việt Nam" loading="lazy"><figcaption><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></figcaption></figure><ul class="market-list" aria-label="Các quốc gia kết nối">${["Séc","Đức","Ba Lan","Anh","Áo","Slovakia","Việt Nam"].map(name=>`<li>${name}</li>`).join("")}</ul></section>`,
       strengths: `<section class="ms" id="strengths"><h2 class="t">Vì sao chọn<br><em>TH Entertainment.</em></h2>
         <div class="str">${strengths.map(s=>`<div class="rv"><p>${s}</p></div>`).join("")}</div></section>`,
       artists: `<section class="ms" id="artists"><h2 class="t">Artists<br><em>& resident DJs.</em></h2>

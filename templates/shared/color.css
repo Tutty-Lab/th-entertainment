@@ -40,7 +40,7 @@ body[data-concept=tour]{--accent:#ef4023;--accent-text:#ff846b;--accent-deep:#a8
 .faq details[open]{border-bottom-color:var(--accent)}
 .thb .go:not(:disabled){background:var(--accent);color:#111}
 .thb .q button:hover{background:var(--accent);color:#111;border-color:var(--accent)}
-.thb-sound[aria-pressed=true]{border-color:var(--accent-text);color:var(--accent-text)}
+
 
 /* A bright editorial pause between the photographic scenes. */
 #about.ms,body[data-concept=tour] #about.ms{background:var(--paper);color:var(--ink);--fg:var(--ink);--mut:#59534f;--line:#d8d2c9}
@@ -132,13 +132,9 @@ body[data-concept=monolith] #events h2{font-size:clamp(40px,7vw,104px);font-weig
 #network .lead{font-size:16px;max-width:760px}
 #network.ms{padding-block:64px}
 body[data-concept] #network{background:var(--paper);color:var(--ink);--fg:var(--ink);--mut:#59534f;--line:#d8d2c9}
-#network .network-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:center}
-#network .network-copy{padding-bottom:0}
-#network.ms h2.t{font-size:clamp(38px,4.8vw,68px);margin-bottom:24px}
-#network.ms h2.t em{color:var(--accent-deep)}
-#network .lead{margin:0;font-size:15px;color:#514137;line-height:1.8;max-width:360px;opacity:1}
 #network .geographic-map{margin:0}
-#network .geographic-map figcaption{justify-content:flex-end;padding:8px 16px}
+#network .geographic-map>img{aspect-ratio:2.4;object-fit:cover;object-position:center}
+#network .geographic-map figcaption{display:block;padding:8px 16px;border:0;text-align:right}
 #network .market-list{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid #c9bdac}
 #network .market-list li{color:var(--ink);font:500 14px/1.5 'Be Vietnam Pro',sans-serif}
 body[data-concept=tour] #tickets.sec{padding-block:64px}
@@ -170,11 +166,18 @@ body[data-concept=tour] .info>div{padding:24px}
   .geographic-map figcaption{padding:12px 16px}
   #network .net{grid-template-columns:repeat(3,minmax(0,1fr))}
   #network .net>div{padding:16px 10px}
-  #network .network-layout{grid-template-columns:1fr;gap:20px}
-  #network .network-copy{padding-bottom:0}
   #network.ms{padding-block:48px}
   #network .market-list{gap:12px 24px}
   .ct{grid-template-columns:minmax(0,1fr);gap:32px}
   .ct .contact-form{padding:24px 16px;gap:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
 }
+.site-footer{display:block!important;text-align:left;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:normal;padding:44px 32px 24px!important;background:var(--bg);color:var(--fg);border-top:1px solid var(--line)!important}
+.footer-main{display:flex;justify-content:space-between;align-items:end;gap:32px;padding-bottom:32px}
+.footer-identity{display:grid;gap:12px}.footer-identity p{font-size:11px!important;letter-spacing:.08em!important;color:var(--mut)!important}
+.footer-brand{color:var(--fg);text-decoration:none;display:inline-flex;align-items:baseline;gap:10px;font:700 clamp(42px,6vw,72px)/1 'Be Vietnam Pro',sans-serif;letter-spacing:-.08em}.footer-brand span{font:600 9px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.16em}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px}.footer-links a{font:500 11px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:.1em;color:var(--fg);text-decoration:none}.footer-links a:hover{color:var(--accent-text)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid var(--line);font:400 10px/1.6 'Be Vietnam Pro',sans-serif;color:var(--mut);letter-spacing:.05em}.footer-bottom p{margin:0}.footer-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+body.has-design-dock>.site-footer{padding-bottom:100px!important}
+.site-footer p{margin:0}
+@media(max-width:760px){.site-footer{padding:36px 20px 22px!important}.footer-main,.footer-bottom{display:grid;gap:20px}.footer-links{justify-content:flex-start;gap:14px}.footer-bottom{grid-template-columns:1fr auto}.footer-bottom a{grid-column:1/-1}}

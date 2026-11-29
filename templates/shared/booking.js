@@ -1,4 +1,4 @@
-// Modal đặt vé dùng chung + nút bật âm thanh (file từ ElevenLabs)
+// Modal đặt vé dùng chung và âm thanh nền từ ElevenLabs
 (function () {
   const css = `
   .thb-back{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;z-index:999;align-items:center;justify-content:center;padding:16px}
@@ -18,7 +18,7 @@
   .thb .go:disabled{opacity:.3;cursor:not-allowed}
   .thb .x{float:right;background:none;border:0;color:#888;font-size:22px;cursor:pointer}
   .thb input{width:100%;box-sizing:border-box;background:#111;border:1px solid #333;color:#fff;padding:12px;margin-top:8px}
-  .thb-sound{position:fixed;right:16px;bottom:16px;z-index:998;border:1px solid currentColor;background:transparent;color:inherit;padding:10px 14px;font:700 11px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.2em;cursor:pointer;mix-blend-mode:difference;color:#fff}
+
   .th-bg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);z-index:0;pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.9,.2,1),opacity .5s}
   @keyframes thbf{from{opacity:0}} @keyframes thbs{from{transform:translateY(40px);opacity:0}}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
@@ -56,20 +56,30 @@
     back.classList.add("open");
   };
 
-  // Âm thanh nền (tạo bằng scripts/generate-audio.mjs). Tự ẩn nếu chưa có file.
+  // Ambient audio starts automatically when the browser permits playback.
   window.setupSound = function (src) {
-    const a = new Audio(src); a.loop = true; a.volume = 0.5;
-    a.addEventListener("error", () => btn.remove());
-    const btn = document.createElement("button");
-    btn.className = "thb-sound"; btn.textContent = "SOUND OFF";
-    btn.setAttribute('aria-pressed', 'false');
-    btn.onclick = async () => {
-      if (a.paused) {
-        try { await a.play(); btn.textContent = 'SOUND ON'; btn.setAttribute('aria-pressed', 'true'); }
-        catch { btn.textContent = 'THỬ BẬT ÂM THANH'; }
-      } else { a.pause(); btn.textContent = 'SOUND OFF'; btn.setAttribute('aria-pressed', 'false'); }
+    const a = new Audio(src); a.loop = true; a.volume = 0.2;
+    a.id = 'th-ambient';
+    a.hidden = true;
+    a.autoplay = true;
+    const start = () => {
+      if (!document.hidden && a.paused) a.play().catch(() => {});
     };
-    document.body.appendChild(btn); a.load();
+    const removeRetries = () => {
+      removeEventListener('click', start);
+      removeEventListener('keydown', start);
+    };
+    // Retry within a user gesture if autoplay policy blocks the first attempt.
+    addEventListener('click', start, { passive: true });
+    addEventListener('keydown', start);
+    a.addEventListener('playing', removeRetries, { once: true });
+    a.addEventListener('error', () => { removeRetries(); a.remove(); });
+    a.addEventListener('canplay', start, { once: true });
+    document.addEventListener('visibilitychange', () => document.hidden ? a.pause() : start());
+    addEventListener('pagehide', () => a.pause());
+    addEventListener('pageshow', start);
+    document.body.append(a);
+    a.load();
   };
 
   // Reveal khi scroll: thêm class .rv cho phần tử
@@ -80,7 +90,7 @@
   const m = new URLSearchParams(location.search).get("mockup");
   if (m) {
     document.head.insertAdjacentHTML("beforeend", `<style>.rv{opacity:1!important;transform:none!important;filter:none!important}.mask{background-position:0 0!important;color:transparent!important}
-    .loader,.thb-sound{display:none!important}.hero,.split,.poster{height:${m}px!important;min-height:${m}px!important}.split>div{min-height:0!important}.spot{display:none}</style>`);
+    .loader{display:none!important}.hero,.split,.poster{height:${m}px!important;min-height:${m}px!important}.split>div{min-height:0!important}.spot{display:none}</style>`);
     addEventListener("load", () => setTimeout(() => (document.title = "H=" + document.documentElement.scrollHeight), 300));
   }
 })();

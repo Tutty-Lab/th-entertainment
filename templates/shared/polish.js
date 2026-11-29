@@ -3,13 +3,18 @@
   const concept = location.pathname.includes('03-grain') ? 'grain' : location.pathname.includes('04-world-tour') ? 'tour' : 'monolith';
   document.body.dataset.concept = concept;
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=clean-layout-2'; document.head.append(style);
+  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=world-footer-3'; document.head.append(style);
   const color = document.createElement('link');
-  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=clean-layout-2'; document.head.append(color);
+  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=world-footer-3'; document.head.append(color);
   const nav = document.querySelector('nav');
   const links = [['events','SỰ KIỆN'],['artists','NGHỆ SĨ'],['about','GIỚI THIỆU'],['contact','LIÊN HỆ']];
   nav.innerHTML = `<a class="brand" href="#top" aria-label="TH Entertainment — đầu trang">TH<span>ENTERTAINMENT</span></a><div class="nav-links">${links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div>`;
   document.body.id = 'top';
+  const footer = document.querySelector('body > footer');
+  if (footer) {
+    footer.className = 'site-footer';
+    footer.innerHTML = `<div class="footer-main"><div class="footer-identity"><a class="footer-brand" href="#top" aria-label="TH Entertainment — đầu trang">TH<span>ENTERTAINMENT</span></a><p>Âm nhạc kết nối con người</p></div><div class="footer-links" role="navigation" aria-label="Điều hướng cuối trang"><a href="#events">Sự kiện</a><a href="#artists">Nghệ sĩ</a><a href="#contact">Hợp tác</a><a href="https://www.facebook.com/thentertainment1988" target="_blank" rel="noopener noreferrer">Facebook</a></div></div><div class="footer-bottom"><p>© ${new Date().getFullYear()} TH Entertainment</p><span>Châu Âu / Việt Nam</span><a href="#top">Đầu trang</a></div>`;
+  }
   const progress = document.createElement('div'); progress.className='reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
   let scheduled = false;
   const update = () => {
