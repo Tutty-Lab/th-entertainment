@@ -113,7 +113,8 @@ export function mountNetworkMap() {
   }
 
   retry.addEventListener('click', () => {
-    if (map) { loading(); tiles.redraw(); }
+    // Re-add the layer so Leaflet rounds fractional viewport zoom to tile zoom.
+    if (map) { loading(); tiles.remove(); tiles.addTo(map); }
     else start();
   });
   // Load imagery near the viewport, not while the visitor is still at the hero.
