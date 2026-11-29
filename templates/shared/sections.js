@@ -77,8 +77,8 @@
       vision: `<section class="ms" id="vision"><div class="two"><div class="ph rv"><img src="${img(8)}"></div><div>
         <p class="quote">“Âm nhạc, nghệ thuật và trải nghiệm trực tiếp có sức mạnh kết nối các nền văn hóa, cộng đồng và thế hệ.”</p>
         <p class="lead">Trở thành một trong những thương hiệu tổ chức sự kiện và giải trí quốc tế có sức ảnh hưởng — được ghi nhận bởi sự sáng tạo, chất lượng sản xuất và mạng lưới kết nối xuyên quốc gia. Một nền tảng nơi nghệ sĩ phát triển, khán giả được kết nối và những chương trình đặc sắc được hiện thực hóa.</p></div></div></section>`,
-      network: `<section class="ms network-panel" id="network" aria-label="Mạng lưới quốc tế">
-        <div class="network-board"><div class="geographic-map rv"><div class="network-map-canvas" id="network-map" data-network-map role="region" aria-label="Bản đồ thế giới tương tác" aria-busy="true"></div><div class="network-map-status" role="status"><span>Đang tải bản đồ</span><button type="button" hidden>Thử lại</button></div></div><ul class="market-list" aria-label="Chọn quốc gia trên bản đồ">${[["cz","Séc"],["de","Đức"],["pl","Ba Lan"],["gb","Anh"],["at","Áo"],["sk","Slovakia"],["vn","Việt Nam"]].map(([key,name])=>`<li><button type="button" data-map-country="${key}" aria-controls="network-map" aria-pressed="false">${name}</button></li>`).join("")}</ul></div></section>`,
+      network: `<section class="ms network-panel" id="network" aria-label="Các thị trường kết nối">
+        <div class="market-layout"><div class="market-photo rv"><img src="../img/performance.jpg" alt="Không khí biểu diễn trực tiếp" loading="lazy" decoding="async"></div><div class="market-grid" role="list" aria-label="Các quốc gia kết nối"><div class="market-card market-card--home rv" role="listitem"><span>Việt Nam</span></div>${["Anh","Đức","Ba Lan","Séc","Áo","Slovakia"].map(name=>`<div class="market-card rv" role="listitem"><span>${name}</span></div>`).join("")}</div></div></section>`,
       strengths: `<section class="ms" id="strengths"><h2 class="t">Vì sao chọn<br><em>TH Entertainment.</em></h2>
         <div class="str">${strengths.map(s=>`<div class="rv"><p>${s}</p></div>`).join("")}</div></section>`,
       artists: `<section class="ms" id="artists"><h2 class="t">Artists<br><em>& resident DJs.</em></h2>
@@ -103,8 +103,5 @@
     };
     const keys = only || Object.keys(S);
     document.querySelector(sel).innerHTML = keys.map((k) => S[k]).join("");
-    if (document.querySelector('[data-network-map]')) {
-      import('./network-map.js?v=map-api-1').then(({ mountNetworkMap }) => mountNetworkMap());
-    }
   };
 })();

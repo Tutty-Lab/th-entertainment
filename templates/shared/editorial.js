@@ -3,7 +3,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const picture = (name, className = '') => `<img class="${className}" src="../img/${name}.jpg" alt="" loading="lazy" decoding="async">`;
   const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet'; sheet.href = '../shared/editorial.css?v=map-api-1'; document.head.append(sheet);
+  sheet.rel = 'stylesheet'; sheet.href = '../shared/editorial.css?v=markets-1'; document.head.append(sheet);
 
   // Services: an image beside each capability, rather than a wall of labels.
   const serviceImages = ['stage','festival','performance','lights','live','crowd','9'];
@@ -66,7 +66,7 @@
   contact?.insertAdjacentHTML('beforeend', `<div class="contact-photo">${picture('stage')}</div>`);
 
   if(reduced)return;
-  const scenes = [...document.querySelectorAll('.vision-scene,.visual-interlude,.culture-scene,.network-canvas')];
+  const scenes = [...document.querySelectorAll('.vision-scene,.visual-interlude,.culture-scene')];
   const visible = new Set();
   const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(entry.isIntersecting){visible.add(entry.target);entry.target.classList.add('scene-visible');requestAnimationFrame(draw)}else visible.delete(entry.target);

@@ -3,9 +3,9 @@
   const concept = location.pathname.includes('03-grain') ? 'grain' : location.pathname.includes('04-world-tour') ? 'tour' : 'monolith';
   document.body.dataset.concept = concept;
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=map-api-1'; document.head.append(style);
+  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=markets-1'; document.head.append(style);
   const color = document.createElement('link');
-  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=map-api-1'; document.head.append(color);
+  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=markets-1'; document.head.append(color);
   const nav = document.querySelector('nav');
   const links = [['events','SỰ KIỆN'],['artists','NGHỆ SĨ'],['about','GIỚI THIỆU'],['contact','LIÊN HỆ']];
   nav.innerHTML = `<a class="brand" href="#top" aria-label="TH Entertainment — đầu trang">TH<span>ENTERTAINMENT</span></a><div class="nav-links">${links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div>`;
