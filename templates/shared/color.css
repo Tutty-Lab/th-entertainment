@@ -114,7 +114,10 @@ body[data-concept=monolith] #events h2{font-size:clamp(40px,7vw,104px);font-weig
 .brand{font-family:'Be Vietnam Pro',sans-serif;font-size:26px;letter-spacing:-.07em}
 .brand span{letter-spacing:.12em}
 #gallery .t{white-space:nowrap}
-#gallery .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+#gallery{border:0}
+#gallery .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0;scrollbar-width:none}
+#gallery .gal::-webkit-scrollbar{display:none}
+#gallery .gal:focus-visible{outline:2px solid var(--accent-text);outline-offset:6px}
 #gallery .gal .ph{flex:0 0 32%;aspect-ratio:4/3;scroll-snap-align:start}
 #network .net{border:0;gap:0}
 #network .net>div{min-height:0;gap:12px;padding:20px 16px;border:0;border-left:1px solid #ffffff30}
@@ -168,13 +171,13 @@ body[data-concept=tour] .info>div{padding:24px}
   .ct .contact-form{padding:24px 16px;gap:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
 }
-.site-footer{display:block!important;text-align:left;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:normal;padding:36px 32px 24px!important;background:var(--bg);color:var(--fg);border-top:1px solid var(--line)!important}
-.footer-main{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:32px;padding-bottom:28px}
-.footer-identity{display:contents}.footer-identity p{max-width:370px;font-size:11px!important;line-height:1.9;letter-spacing:.06em!important;color:var(--fg)!important}
-.footer-brand{color:var(--accent-text);text-decoration:none;display:inline-flex;align-items:baseline;font:700 clamp(42px,5vw,64px)/1 'Be Vietnam Pro',sans-serif;letter-spacing:-.06em}
+.site-footer{display:block!important;text-align:left;font-family:'Be Vietnam Pro',sans-serif;letter-spacing:normal;padding:36px 32px 24px!important;background:var(--bg);color:var(--fg);border:0!important}
+.footer-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;padding-bottom:24px}
+.footer-identity{display:grid;gap:16px;min-width:0}.footer-identity p{max-width:440px;font-size:11px!important;line-height:1.9;letter-spacing:.06em!important;color:var(--fg)!important}
+.footer-brand{color:var(--accent-text);text-decoration:none;display:inline-block;width:fit-content;font:600 clamp(28px,4vw,52px)/1.15 'Barlow Condensed',sans-serif;letter-spacing:0;text-transform:uppercase}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px}.footer-links a{font:500 11px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:.1em;color:var(--fg);text-decoration:none}.footer-links a:hover{color:var(--accent-text)}
-.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1px solid var(--line);font:400 10px/1.6 'Be Vietnam Pro',sans-serif;color:var(--mut);letter-spacing:.05em}.footer-bottom p{margin:0}.footer-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 32px;padding-top:8px;border:0;font:400 10px/1.6 'Be Vietnam Pro',sans-serif;color:var(--mut);letter-spacing:.05em}.footer-bottom p{margin:0}
+.footer-social{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--fg);font:500 12px/1.5 'Be Vietnam Pro',sans-serif;letter-spacing:normal;text-decoration:none}.footer-social svg{flex:none}.footer-social:hover{color:var(--accent-text)}
 body.has-design-dock>.site-footer{padding-bottom:100px!important}
 .site-footer p{margin:0}
-@media(max-width:900px){.footer-main{grid-template-columns:auto minmax(0,1fr);gap:24px}.footer-identity p{grid-column:1/-1;grid-row:2;max-width:370px}.footer-links{grid-column:2;grid-row:1}}
-@media(max-width:760px){.site-footer{padding:32px 20px 22px!important}.footer-main{gap:20px}.footer-links{flex-direction:column;align-items:flex-end;gap:10px}.footer-bottom{display:block}}
+@media(max-width:760px){.site-footer{padding:32px 20px 22px!important}.footer-main{grid-template-columns:1fr;gap:20px}.footer-links{justify-content:flex-start;gap:24px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}

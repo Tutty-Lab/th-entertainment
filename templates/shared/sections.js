@@ -84,14 +84,14 @@
       artists: `<section class="ms" id="artists"><h2 class="t">Artists<br><em>& resident DJs.</em></h2>
         <div class="art">${artists.map(a=>`<div class="ph rv"><img src="${img(a[2])}"><div><b>${a[0]}</b><small>${a[1]}</small></div></div>`).join("")}</div></section>`,
       gallery: `<section class="ms" id="gallery"><h2 class="t">Past <em>events</em></h2>
-        <div class="gal">${[11,9,4,7,5].map(n=>`<div class="ph rv"><img src="${img(n)}"></div>`).join("")}</div></section>`,
+        <div class="gal" role="region" aria-label="Ảnh sự kiện đã diễn ra" tabindex="0">${[11,9,4,7,5].map(n=>`<div class="ph rv"><img src="${img(n)}"></div>`).join("")}</div></section>`,
       culture: `<section class="ms" id="culture"><div class="two"><div><h2 class="t">Việt Nam<br><em>× châu Âu.</em></h2>
         <p class="lead">Âm nhạc, nghệ thuật và tài năng sáng tạo Việt Nam là một phần quan trọng trong bản sắc của chúng tôi. Thông qua kết nối nghệ sĩ và cộng đồng tại Việt Nam và châu Âu, chúng tôi đưa nghệ thuật đến với các sân khấu quốc tế — đồng thời luôn rộng mở với mọi khán giả, dòng nhạc và nền văn hóa.</p>
         <p class="quote">Cam kết: ý tưởng xứng tầm, nghệ sĩ phù hợp, quy trình chuyên nghiệp.</p></div><div class="ph rv"><img src="${img(6)}"></div></div></section>`,
       faq: `<section class="ms faq" id="faq"><h2 class="t">FAQ</h2>${faq.map((f,i)=>`<details ${i?"":"open"}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</section>`,
       news: `<section class="news" id="presale"><h2>Nhận presale code<br>trước mọi người.</h2><form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-size:18px&quot;>Đã đăng ký ✓</p>'"><input type="email" placeholder="Email của bạn" required><button>ĐĂNG KÝ</button></form></section>`,
       contact: `<section class="ms" id="contact"><div class="ct"><div><h2 class="t">Let's<br><em>work together.</em></h2>
-        <dl><dt>EMAIL</dt><dd>booking@thentertainment.com</dd><dt>HOTLINE</dt><dd>+420 000 000 000</dd><dt>VĂN PHÒNG</dt><dd>Prague, Czech Republic</dd><dt>SOCIAL</dt><dd><a style="color:inherit" href="https://www.facebook.com/thentertainment1988">Facebook</a> · Instagram · TikTok</dd></dl></div>
+        <dl><dt>HỢP TÁC QUỐC TẾ</dt><dd>Châu Âu · Việt Nam</dd></dl></div>
         <form class="contact-form" onsubmit="event.preventDefault()">
           <label for="contact-name">Họ và tên <span aria-hidden="true">*</span><input id="contact-name" name="name" autocomplete="name" maxlength="100" required></label>
           <label for="contact-email">Email <span aria-hidden="true">*</span><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
