@@ -155,7 +155,6 @@ body[data-concept=tour] .info>div{padding:24px}
 .ct .contact-form :is(input,select,textarea):hover{border-color:#ffffff80}
 .ct .contact-form :is(input,select,textarea):focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-color:transparent}
 .ct .contact-form :is(input,select,textarea):user-invalid{border-color:#ff917e}
-.ct .contact-form .form-hint{margin:-14px 0 0;color:#aaa;font-size:11px;line-height:1.7}
 .ct .contact-form button{min-height:52px;letter-spacing:.1em;font-weight:600}
 .ct .contact-form [role=status]{margin:0;padding:16px;border-left:2px solid var(--accent);background:#ffffff08}
 @media(max-width:1000px){.ct{grid-template-columns:minmax(0,1fr);gap:32px}}

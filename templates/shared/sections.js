@@ -97,8 +97,7 @@
           <label for="contact-email">Email <span aria-hidden="true">*</span><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
           <label for="contact-phone">Số điện thoại<input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Không bắt buộc"></label>
           <label for="contact-request">Bạn cần hỗ trợ gì? <span aria-hidden="true">*</span><select id="contact-request" name="request" required><option value="" disabled selected>Chọn nhu cầu</option><option value="artist">Booking nghệ sĩ</option><option value="event">Tổ chức sự kiện</option><option value="corporate">Sự kiện doanh nghiệp</option><option value="partnership">Tài trợ / Đối tác</option></select></label>
-          <label class="full" for="contact-message">Thông tin sự kiện <span aria-hidden="true">*</span><textarea id="contact-message" name="message" rows="5" maxlength="3000" required aria-describedby="contact-hint" placeholder="Chia sẻ ý tưởng của bạn"></textarea></label>
-          <p class="form-hint full" id="contact-hint">Thời gian dự kiến, địa điểm và quy mô khách mời</p>
+          <label class="full" for="contact-message">Thông tin sự kiện <span aria-hidden="true">*</span><textarea id="contact-message" name="message" rows="5" maxlength="3000" required placeholder="Chia sẻ ý tưởng của bạn"></textarea></label>
           <button type="submit">GỬI YÊU CẦU</button>
         </form></div></section>`,
     };

@@ -3,7 +3,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const picture = (name, className = '') => `<img class="${className}" src="../img/${name}.jpg" alt="" loading="lazy" decoding="async">`;
   const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet'; sheet.href = '../shared/editorial.css?v=world-footer-3'; document.head.append(sheet);
+  sheet.rel = 'stylesheet'; sheet.href = '../shared/editorial.css?v=shared-clean-4'; document.head.append(sheet);
 
   // Services: an image beside each capability, rather than a wall of labels.
   const serviceImages = ['stage','festival','performance','lights','live','crowd','9'];
@@ -59,7 +59,7 @@
   const about = document.querySelector('#about');
   if(about) {
     const interlude = document.createElement('section');interlude.className='visual-interlude';
-    interlude.innerHTML=`<div class="interlude-image">${picture('festival')}</div><div class="interlude-copy"><span>TH ENTERTAINMENT</span><p class="rv">FEEL IT<br>LIVE IT</p><span>ÂM NHẠC / CON NGƯỜI / KHOẢNH KHẮC</span></div>`;
+    interlude.innerHTML=`<div class="interlude-image">${picture('festival')}</div><div class="interlude-copy"><span>TH ENTERTAINMENT</span><p class="rv">FEEL IT<br>LIVE IT</p></div>`;
     about.before(interlude);
   }
   const contact = document.querySelector('#contact .ct > div');
