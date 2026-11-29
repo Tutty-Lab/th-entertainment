@@ -50,7 +50,6 @@ body[data-concept=tour]{--accent:#ef4023;--accent-text:#ff846b;--accent-deep:#a8
 #about .ph{border-bottom:6px solid var(--accent)}
 
 /* 01 — red marquee and outlined headline, keeping the monumental composition. */
-body[data-concept=monolith] .marq{background:var(--accent);color:#111;border:0}
 body[data-concept=monolith] .hero h1 span:nth-child(2) i{-webkit-text-stroke-color:var(--accent-text)}
 body[data-concept=monolith] .svc .service-visual:hover{background:#211310}
 
@@ -78,7 +77,7 @@ body[data-concept] #process{background:var(--tint);color:var(--ink);--fg:var(--i
 #process .proc h4{color:var(--ink)}
 #process .proc p{color:#514137}
 #process .process-photo{border-bottom:5px solid var(--accent)}
-body[data-concept] #network{background:var(--network-bg);--line:#ffffff30}
+body[data-concept] #network{background:#101010;color:#f3f0e9;--line:#ffffff22}
 #network .net>div:hover{background:var(--accent);color:var(--ink)}
 #network .net>div:hover span{color:var(--ink)}
 #network .net>div:hover i{background:var(--ink)}
@@ -129,14 +128,15 @@ body[data-concept=monolith] #events h2{font-size:clamp(40px,7vw,104px);font-weig
 #network .net>div{min-height:0;gap:12px;padding:20px 16px;border:0;border-left:1px solid #ffffff30}
 #network .net b{font-size:28px}
 #network .net span{font-size:9px;line-height:1.6}
-#network .lead{font-size:16px;max-width:760px}
-#network.ms{padding-block:64px}
-body[data-concept] #network{background:var(--paper);color:var(--ink);--fg:var(--ink);--mut:#59534f;--line:#d8d2c9}
-#network .geographic-map{margin:0}
-#network .geographic-map>img{aspect-ratio:2.4;object-fit:cover;object-position:center}
-#network .geographic-map figcaption{display:block;padding:8px 16px;border:0;text-align:right}
-#network .market-list{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid #c9bdac}
-#network .market-list li{color:var(--ink);font:500 14px/1.5 'Be Vietnam Pro',sans-serif}
+/* A single regional atlas, with countries set beside the geography. */
+body[data-concept] #network.ms{padding:48px 32px;background:var(--accent);color:var(--ink);border:0}
+.network-board{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:40px;max-width:1360px;margin:0 auto}
+#network .geographic-map{margin:0;background:transparent;color:var(--ink);min-width:0}
+#network .geographic-map>img{display:block;width:100%;height:auto;aspect-ratio:1.92;filter:none}
+#network .geographic-map figcaption{padding:8px 0 0;border:0;text-align:left;font-size:9px;opacity:.7}
+#network .market-list{display:grid;gap:0;margin:0;padding:0;list-style:none;border:0}
+#network .market-list li{padding:12px 0;border-bottom:1px solid #16161630;color:var(--ink);font:600 26px/1.2 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#network .market-list li:last-child{border-bottom:0;font-weight:700}
 body[data-concept=tour] #tickets.sec{padding-block:64px}
 body[data-concept=tour] #tickets h2{margin-bottom:28px}
 body[data-concept=tour] #tickets .notice{border:0;border-top:1px solid var(--line);padding:20px 0 0;margin:24px 0 0;font-size:12px;line-height:1.8}
@@ -163,10 +163,10 @@ body[data-concept=tour] .info>div{padding:24px}
   #gallery .t{font-size:clamp(32px,9vw,64px)}
   .geographic-map>img{min-width:0}
   .geographic-map figcaption{padding:12px 16px}
-  #network .net{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #network .net>div{padding:16px 10px}
-  #network.ms{padding-block:48px}
-  #network .market-list{gap:12px 24px}
+  body[data-concept] #network.ms{padding:32px 20px}
+  .network-board{grid-template-columns:1fr;gap:24px}
+  #network .market-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+  #network .market-list li{font-size:20px;padding:10px 0}
   .ct{grid-template-columns:minmax(0,1fr);gap:32px}
   .ct .contact-form{padding:24px 16px;gap:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
