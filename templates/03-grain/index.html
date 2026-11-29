@@ -23,7 +23,9 @@ section{padding:120px 48px}.lbl{letter-spacing:.3em;font-size:12px;color:#777;ma
 .list .row img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1)}.list .row .t{font:clamp(36px,5vw,64px)/1 "Barlow Condensed"}.list .row .s{font-size:11px;letter-spacing:.2em;text-align:right}
 .list .row .s.sold-out{text-decoration:line-through;color:#555}
 .big{font:clamp(48px,7vw,110px)/.95 "Barlow Condensed";max-width:1100px}.big span{color:#555}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#333;margin-top:64px}
+.cols{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:64px}.cols>div{flex:0 0 calc((100% - 48px)/4);min-width:0}
+@media(max-width:1099px){.cols>div{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:599px){.cols>div{flex-basis:100%}}
 .cols div{background:#1c1c1c;padding:32px;min-height:220px}.cols h4{font:30px "Barlow Condensed";margin:24px 0 8px;letter-spacing:.05em}.cols p{color:#888;margin:0;line-height:1.5}
 footer{padding:64px 48px;border-top:1px solid #333;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;font-size:12px;letter-spacing:.2em}
 .rv{opacity:0;filter:blur(10px);transition:1s}.rv.in{opacity:1;filter:none}
@@ -37,7 +39,7 @@ footer{padding:64px 48px;border-top:1px solid #333;display:flex;justify-content:
 <div class="cols" id="cols"></div></section>
 <div id="more"></div>
 <footer class="site-footer"><a class="footer-brand" href="#top">ENT</a><p>KIẾN TẠO TRẢI NGHIỆM - KẾT NỐI CỘNG ĐỒNG</p><p>© 2026 TH Entertainment</p></footer>
-<script src="../shared/data.js?v=shared-clean-4"></script><script src="../shared/booking.js?v=shared-clean-4"></script><script src="../shared/sections.js?v=shared-clean-4"></script>
+<script src="../shared/data.js?v=grain-layout-6"></script><script src="../shared/booking.js?v=grain-layout-6"></script><script src="../shared/sections.js?v=grain-layout-6"></script>
 <script>
 renderSections("#more");
 list.innerHTML=TH.events.map(e=>`<div class="row rv" onclick="openBooking('${e.id}')"><img src="${e.img}"><div>${TH.fmtDate(e.date)}</div><div class="t">${e.title} <small style="font:14px 'Be Vietnam Pro';color:#777">${e.sub}</small></div><div>${e.city}<br><small style="color:#777">${e.venue}</small></div><div class="s ${e.status}">${TH.statusLabel[e.status]}</div></div>`).join("");
@@ -45,4 +47,4 @@ cols.innerHTML=TH.services.map(s=>`<div class="rv"><h4>${s[0]}</h4><p>${s[1]}</p
 const T=new Date(TH.events[1].date);function tick(){let d=Math.max(0,T-new Date());const u=[[864e5,'NGÀY'],[36e5,'GIỜ'],[6e4,'PHÚT'],[1e3,'GIÂY']];
 cd.innerHTML=u.map(([m,l])=>{const v=Math.floor(d/m);d-=v*m;return`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`}).join("")}tick();setInterval(tick,1000);
 observeReveal();setupSound("../audio/03-grain.mp3");
-</script><script src="../shared/editorial.js?v=shared-clean-4"></script><script src="../shared/polish.js?v=shared-clean-4"></script><script src="../../preview.js?v=shared-clean-4"></script></body></html>
+</script><script src="../shared/editorial.js?v=grain-layout-6"></script><script src="../shared/polish.js?v=grain-layout-6"></script><script src="../../preview.js?v=grain-layout-6"></script></body></html>
