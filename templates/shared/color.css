@@ -124,21 +124,30 @@ body[data-concept=monolith] #events h2{font-size:clamp(40px,7vw,104px);font-weig
 #network .net b{font-size:28px}
 #network .net span{font-size:9px;line-height:1.6}
 /* A concert-poster composition, shared by all three concepts. */
-body[data-concept] #network.ms{padding:0;background:var(--accent);color:var(--ink);border:0}
-.market-field{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,110px);align-items:center;min-height:clamp(400px,33vw,610px);padding:clamp(32px,4vw,72px) clamp(32px,5vw,100px) clamp(70px,7vw,120px);overflow:hidden}
-.market-field::before{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:58%;height:clamp(90px,15vw,240px);background:url('../img/stage.jpg') center 60%/cover;filter:grayscale(1) contrast(1.3);clip-path:polygon(0 55%,100% 0,95% 100%,0 100%);opacity:.88}
-.market-heading{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.market-signature{display:flex;align-items:center;gap:14px;font:700 clamp(11px,1.2vw,17px)/1.2 'Be Vietnam Pro',sans-serif;letter-spacing:.14em}
-.market-signature::before{content:"";width:12px;height:12px;flex:none;background:currentColor}
+body[data-concept] #network.ms{--red:#e3121b;padding:0;color:#f3f0e9;border:0;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 100% 100%,rgba(227,18,27,.45),transparent 70%),#0b0b0b}
+body[data-concept] #network.ms::before{content:'';position:absolute;z-index:-1;top:0;right:0;width:24%;height:15%;background:linear-gradient(135deg,#ff2a2a,#8e0a10);clip-path:polygon(18% 100%,100% 0,100% 0,30% 0)}
+body[data-concept] #network.ms::after{content:'';position:absolute;z-index:-1;left:0;bottom:0;width:62%;height:16%;background:linear-gradient(90deg,#b30d14,var(--red) 40%,transparent);clip-path:polygon(0 60%,100% 0,100% 30%,0 100%)}
+.market-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:stretch;padding:clamp(72px,8vw,140px) clamp(24px,5vw,100px) clamp(64px,7vw,120px);--x: clamp(24px,5vw,100px)}
+.market-heading{display:flex;flex-direction:column;min-width:0}
+.market-signature{display:flex;align-items:center;gap:14px;font:700 clamp(11px,1vw,14px)/1.2 'Be Vietnam Pro',sans-serif;letter-spacing:.18em}
+.market-signature::before{content:"";width:10px;height:10px;flex:none;background:currentColor}
 .market-signature::after{content:"";height:1px;flex:1;background:currentColor}
-.market-field-title{margin:clamp(36px,4vw,72px) 0 0;min-width:0;font:700 clamp(62px,9.4vw,180px)/.92 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+.market-field-title{margin:0;font:700 clamp(56px,7.6vw,150px)/.9 'Barlow Condensed',sans-serif;letter-spacing:-.03em;text-transform:uppercase}
 .market-field-title span,.market-field-title em{display:block;white-space:nowrap}
-.market-field-title i{font-style:normal;font-size:.56em;letter-spacing:0}
-.market-field-title em{color:var(--paper);font-style:italic}
-.market-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
-.market-roster span{min-width:0;padding:clamp(16px,2vw,30px) 16px;color:var(--ink);font:700 clamp(28px,4vw,64px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;border-bottom:1px solid currentColor}
-.market-roster span:nth-child(odd){border-right:1px solid currentColor;padding-left:0}
-.market-roster span:nth-child(even){padding-left:clamp(18px,2vw,32px)}
+.market-field-title i{font-style:normal;font-size:.5em;vertical-align:.35em}
+.market-field-title em{color:#e3121b;font-style:normal}
+.market-note{max-width:440px;margin:24px 0 32px;font:500 clamp(15px,1.15vw,18px)/1.55 'Be Vietnam Pro',sans-serif;opacity:.85}
+.market-photo{margin:auto 0 0;aspect-ratio:16/7;overflow:hidden;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.market-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25);transition:transform 1.2s}
+.market-field:hover .market-photo img{transform:scale(1.05)}
+.market-roster{list-style:none;margin:0;padding:0;align-self:center;border-top:1px solid rgba(255,255,255,.28)}
+.market-roster li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;padding:clamp(14px,1.6vw,24px) 0;border-bottom:1px solid rgba(255,255,255,.2);transition:padding .35s,background .35s,color .35s}
+.market-roster li:hover{padding-left:16px;padding-right:16px;background:rgba(227,18,27,.14)}
+.market-roster span i{font-style:normal;color:#e3121b;margin-left:20px;font-size:18px}
+.market-photo{position:relative;z-index:1;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.market-roster small{font:700 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.15em;opacity:.6}
+.market-roster b{font:700 clamp(30px,3.4vw,58px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.market-roster span{font:700 13px 'Be Vietnam Pro',sans-serif;letter-spacing:.2em}
 body[data-concept=tour] #tickets.sec{padding-block:64px}
 body[data-concept=tour] #tickets h2{margin-bottom:28px}
 body[data-concept=tour] #tickets .notice{border:0;border-top:1px solid var(--line);padding:20px 0 0;margin:24px 0 0;font-size:12px;line-height:1.8}
@@ -163,11 +172,10 @@ body[data-concept=tour] .info>div{padding:24px}
 @media(max-width:760px){
   #gallery .gal .ph{flex-basis:82%}
   #gallery .t{font-size:clamp(32px,9vw,64px)}
-  .market-field{grid-template-columns:1fr;gap:32px;min-height:0;padding:28px 20px 120px}
-  .market-field::before{width:100%;height:120px;clip-path:polygon(0 50%,100% 0,100% 100%,0 100%)}
-  .market-field-title{margin-top:32px;font-size:clamp(56px,14vw,96px)}
-  .market-roster span{padding:16px 8px;font-size:clamp(28px,7vw,42px)}
-  .market-roster span:nth-child(even){padding-left:16px}
+  .market-field{grid-template-columns:1fr;gap:40px;padding:40px 16px 56px}
+  .market-field-title{font-size:clamp(52px,15vw,96px)}
+  .market-photo{aspect-ratio:16/9}
+
   .ct{grid-template-columns:minmax(0,1fr);gap:32px}
   .ct .contact-form{padding:24px 16px;gap:24px}
   body[data-concept=monolith] .hero h1{font-size:24vw}
