@@ -12,7 +12,7 @@ Run `npm run build`, then `python -m http.server 4173 --directory public`. Open 
 
 ## Markets panel
 
-All three concepts share a typographic layout connecting Vietnam with six European markets. The panel uses a short scroll reveal, respecting reduced motion. No map services, SDKs or API keys are used.
+All three concepts share a concert background with typography connecting Vietnam to six European markets. The panel uses a local background image and a short scroll reveal, respecting reduced motion. No map services, SDKs or API keys are used.
 
 ## Review scope
 
