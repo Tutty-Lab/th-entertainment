@@ -78,7 +78,7 @@
         <p class="quote">“Âm nhạc, nghệ thuật và trải nghiệm trực tiếp có sức mạnh kết nối các nền văn hóa, cộng đồng và thế hệ.”</p>
         <p class="lead">Trở thành một trong những thương hiệu tổ chức sự kiện và giải trí quốc tế có sức ảnh hưởng — được ghi nhận bởi sự sáng tạo, chất lượng sản xuất và mạng lưới kết nối xuyên quốc gia. Một nền tảng nơi nghệ sĩ phát triển, khán giả được kết nối và những chương trình đặc sắc được hiện thực hóa.</p></div></div></section>`,
       network: `<section class="ms network-panel" id="network" aria-label="Các thị trường kết nối">
-        <div class="market-field"><div class="market-field-title rv"><span>VIỆT NAM</span><i>×</i><span>CHÂU ÂU</span></div><div class="market-roster" role="list" aria-label="Các quốc gia kết nối tại châu Âu">${["Anh","Đức","Ba Lan","Séc","Áo","Slovakia"].map(name=>`<span role="listitem">${name}</span>`).join("")}</div></div></section>`,
+        <div class="market-field"><div class="market-heading"><div class="market-signature" aria-hidden="true">TH ENTERTAINMENT</div><h2 class="market-field-title rv"><span>VIỆT NAM <i>×</i></span><em>CHÂU ÂU</em></h2></div><div class="market-roster" role="list" aria-label="Các quốc gia kết nối tại châu Âu">${["Anh","Đức","Ba Lan","Séc","Áo","Slovakia"].map(name=>`<span role="listitem">${name}</span>`).join("")}</div></div></section>`,
       strengths: `<section class="ms" id="strengths"><h2 class="t">Vì sao chọn<br><em>TH Entertainment.</em></h2>
         <div class="str">${strengths.map(s=>`<div class="rv"><p>${s}</p></div>`).join("")}</div></section>`,
       artists: `<section class="ms" id="artists"><h2 class="t">Artists<br><em>& resident DJs.</em></h2>
