@@ -189,3 +189,39 @@ body[data-concept=tour] .info>div{padding:24px}
 body.has-design-dock>.site-footer{padding-bottom:100px!important}
 .site-footer p{margin:0}
 @media(max-width:760px){.site-footer{padding:32px 20px 22px!important}.footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}}
+
+/* About, enquiry and footer: a tighter rhythm on handheld screens. */
+#about .two{gap:clamp(32px,5vw,72px)}
+#about .ph{border:0}
+#about .lead{margin-bottom:0}
+.ct .contact-form{padding:clamp(24px,3vw,40px);gap:22px 24px;border:0;background:#ffffff08}
+.contact-form label{display:flex;flex-wrap:wrap;gap:8px 4px;font-size:12px;font-weight:600;line-height:1.4}
+.ct .contact-form input,.ct .contact-form select,.ct .contact-form textarea{width:100%;min-height:52px;padding:14px 0;background:transparent;border:0;border-bottom:1px solid #ffffff55;border-radius:0;box-shadow:none;color:var(--fg);font-size:16px;line-height:1.5}
+.ct .contact-form select{padding-right:24px}
+.ct .contact-form textarea{min-height:100px}
+.ct .contact-form button{margin-top:6px;min-height:56px;letter-spacing:.08em}
+.site-footer{padding-top:32px!important}
+.footer-main{padding-bottom:16px}
+.footer-identity{gap:10px}
+.footer-identity p{font-size:10px!important;line-height:1.6}
+.footer-bottom{padding:0;gap:16px 24px}
+@media(min-width:761px) and (max-width:900px){
+  #about .two,body[data-concept=tour] #about .two{grid-template-columns:1fr}
+  #about .ph{aspect-ratio:16/9;max-height:400px}
+}
+@media(max-width:760px){
+  #about.ms{padding-block:48px}
+  #about .two{gap:28px}
+  #about h2.t{margin-bottom:20px;font-size:clamp(40px,10vw,58px)}
+  #about .lead{font-size:15px;line-height:1.7}
+  #about .ph{aspect-ratio:16/10;max-height:320px}
+  #contact .ct{gap:24px}
+  #contact .contact-photo{height:150px;margin-top:24px}
+  .ct .contact-form{padding:24px 20px;gap:18px}
+  .contact-form label{font-size:12px}
+  .ct .contact-form input,.ct .contact-form select{min-height:48px;padding-block:11px}
+  .ct .contact-form textarea{min-height:88px}
+  .site-footer{padding:28px 20px 22px!important}
+  .footer-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:8px 16px}
+  .footer-social{min-height:44px;font-size:11px}
+}

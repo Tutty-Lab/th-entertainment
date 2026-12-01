@@ -3,9 +3,9 @@
   const concept = location.pathname.includes('03-grain') ? 'grain' : location.pathname.includes('04-world-tour') ? 'tour' : 'monolith';
   document.body.dataset.concept = concept;
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=motion-responsive-1'; document.head.append(style);
+  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=refine-contact-1'; document.head.append(style);
   const color = document.createElement('link');
-  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=motion-responsive-1'; document.head.append(color);
+  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=refine-contact-1'; document.head.append(color);
   const motion = document.createElement('link');
   motion.rel = 'stylesheet'; motion.href = '../shared/motion.css?v=motion-1'; document.head.append(motion);
   const nav = document.querySelector('nav');
