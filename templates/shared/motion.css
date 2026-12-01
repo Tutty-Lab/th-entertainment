@@ -1,0 +1,68 @@
+/* Shared timing, with a distinct entrance for each direction. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-concept] .rv { transition-property: opacity, transform, filter; transition-timing-function: cubic-bezier(.22,.7,.25,1); transition-duration: 700ms !important; transition-delay: var(--reveal-delay, 0ms); }
+  body[data-concept=monolith] .rv { transform: translateY(28px); }
+  body[data-concept=monolith] .rv.in { transform: none; }
+  body[data-concept=grain] .rv { transform: translateY(14px); filter: blur(2px); }
+  body[data-concept=grain] .rv.in { transform: none; filter: none; }
+  body[data-concept=tour] .rv { transform: translateX(-18px); }
+  body[data-concept=tour] .rv.in { transform: none; }
+
+  body[data-concept=monolith] .loader { animation-duration: .4s; animation-delay: .55s; pointer-events: none; }
+  body[data-concept=monolith] .loader b { animation: none; }
+  body[data-concept=monolith] .hero h1 i { animation-delay: .65s !important; animation-duration: .85s; }
+  body[data-concept=monolith] .hero h1 span:nth-child(2) i { animation-delay: .8s !important; }
+  body[data-concept=monolith] .card .th-bg { transition: transform 900ms cubic-bezier(.2,.8,.2,1), opacity 600ms; }
+  body[data-concept=grain] .service-photo img { transition: transform 900ms cubic-bezier(.2,.8,.2,1), filter 600ms; }
+  body[data-concept=grain] .service-visual.in .service-photo img { transform: scale(1.03); }
+  body[data-concept=tour] .poster::before { animation-duration: 28s; }
+  body[data-concept=tour] .tr { transition: background-color 300ms, color 300ms, transform 600ms, opacity 600ms; }
+  body[data-concept=tour] .tour-gallery img { transition: transform 800ms cubic-bezier(.2,.8,.2,1), filter 600ms; }
+  @media (hover: hover) and (pointer: fine) {
+    body[data-concept=grain] .service-visual:hover .service-photo img { transform: scale(1.07); }
+    body[data-concept=tour] .tour-gallery img:hover { transform: scale(1.035); }
+  }
+}
+
+/* Compact and short screens keep the hero, controls, and content usable. */
+.mobile-menu { display: none; }
+@media (max-width: 1000px) {
+  body[data-concept=monolith] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-concept=monolith] .card h3 { font-size: clamp(26px, 3.8vw, 40px); overflow-wrap: anywhere; }
+  .market-field { gap: clamp(24px, 4vw, 48px); }
+  .market-field-title { font-size: clamp(52px, 7.2vw, 110px); }
+  .market-roster b { font-size: clamp(26px, 3.6vw, 44px); }
+}
+@media (max-width: 760px) {
+  body[data-concept=monolith] .grid { grid-template-columns: 1fr; }
+  body[data-concept=monolith] .card h3 { font-size: clamp(25px, 8vw, 40px); }
+  nav .mobile-menu { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 0 8px 16px; border: 0; background: transparent; color: inherit; font: 600 11px/1 'Be Vietnam Pro',sans-serif; text-transform: uppercase; letter-spacing: .1em; cursor: pointer; }
+  nav .nav-links { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 20px 20px; background: #080808f5; flex-direction: column; gap: 0; }
+  nav.menu-open .nav-links { display: flex; }
+  nav .nav-links a:nth-child(n) { display: flex; align-items: center; min-height: 44px; font-size: 12px; }
+  body[data-concept=monolith] .hero { min-height: min(620px, 100svh); padding-top: 88px; }
+  body[data-concept=grain] .split .a { min-height: min(70svh, 620px); }
+  body[data-concept=grain] .split .b { min-height: 0; padding-block: 48px 72px; }
+  body[data-concept=tour] .poster { min-height: 100svh; padding: 100px 16px 60px; }
+  .market-field-title { font-size: clamp(44px, 12vw, 88px); }
+  .market-roster li { gap: 8px; }
+  .market-roster b { overflow-wrap: anywhere; }
+  .market-roster span { font-size: 11px; letter-spacing: .08em; }
+}
+@media (max-width: 360px) {
+  .design-switch button { padding-inline: 10px; }
+  .market-field-title { font-size: 12vw; }
+  .cd { gap: 6px; }
+  .cd b { font-size: 11vw; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  body[data-concept=monolith] .hero { min-height: 100svh; padding-top: 72px; }
+  body[data-concept=monolith] .hero h1 { font-size: min(18vw, 27vh); }
+  body[data-concept=tour] .poster { min-height: 100svh; padding-block: 80px 40px; }
+  body[data-concept=tour] .poster h1 { font-size: min(14vw, 28vh); }
+  body[data-concept=tour] .poster .cities { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-concept] .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .market-photo img, .service-photo img, .story-image img, .tour-gallery img { transform: none !important; }
+}

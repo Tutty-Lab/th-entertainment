@@ -83,8 +83,10 @@
   };
 
   // Reveal khi scroll: thêm class .rv cho phần tử
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.15 });
-  window.observeReveal = () => document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -32px 0px' }) : null;
+  window.observeReveal = () => document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
   // Chế độ chụp mockup: ?mockup=900 (chiều cao hero) — hiện hết nội dung, ghi chiều cao trang vào title
   const m = new URLSearchParams(location.search).get("mockup");

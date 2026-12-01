@@ -3,12 +3,19 @@
   const concept = location.pathname.includes('03-grain') ? 'grain' : location.pathname.includes('04-world-tour') ? 'tour' : 'monolith';
   document.body.dataset.concept = concept;
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=market-2'; document.head.append(style);
+  style.rel = 'stylesheet'; style.href = '../shared/polish.css?v=motion-responsive-1'; document.head.append(style);
   const color = document.createElement('link');
-  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=market-2'; document.head.append(color);
+  color.rel = 'stylesheet'; color.href = '../shared/color.css?v=motion-responsive-1'; document.head.append(color);
+  const motion = document.createElement('link');
+  motion.rel = 'stylesheet'; motion.href = '../shared/motion.css?v=motion-1'; document.head.append(motion);
   const nav = document.querySelector('nav');
   const links = [['events','SỰ KIỆN'],['artists','NGHỆ SĨ'],['about','GIỚI THIỆU'],['contact','LIÊN HỆ']];
-  nav.innerHTML = `<a class="brand" href="#top" aria-label="TH Entertainment — đầu trang">TH<span>ENTERTAINMENT</span></a><div class="nav-links">${links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div>`;
+  nav.innerHTML = `<a class="brand" href="#top" aria-label="TH Entertainment — đầu trang">TH<span>ENTERTAINMENT</span></a><button class="mobile-menu" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button><div class="nav-links" id="primary-links">${links.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</div>`;
+  const menu = nav.querySelector('.mobile-menu');
+  const setMenu = open => { nav.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
   document.body.id = 'top';
   const footer = document.querySelector('body > footer');
   if (footer) {
@@ -26,8 +33,8 @@
   document.querySelectorAll('.ms').forEach(section=>{
     section.querySelectorAll('.k,h2,.lead,.quote').forEach(el=>el.classList.add('rv'));
   });
-  document.querySelectorAll('.str,.proc,.art,.net,.grid').forEach(group=>{
-    [...group.children].forEach((el,i)=>el.style.transitionDelay=`${(i%3)*85}ms`);
+  document.querySelectorAll('.str,.proc,.art,.net,.grid,.strength-stories,.cols,.list,.tour,.market-roster').forEach(group=>{
+    [...group.children].forEach((el,i)=>el.style.setProperty('--reveal-delay',`${(i%3)*65}ms`));
   });
   document.querySelectorAll('img').forEach(img=>{
     if (!img.alt) img.alt = img.closest('#artists') ? 'Ảnh minh họa nghệ sĩ và sân khấu' : 'Không khí concert và nightlife — ảnh minh họa';
@@ -79,7 +86,6 @@
       if(concept==='monolith'&&el.tagName==='H1')return;
       el.animate([{opacity:0,transform:concept==='grain'?'translateY(30px)':'translateY(48px)',filter:'blur(5px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:1100,delay:150+i*130,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
     });
-    if(matchMedia('(pointer:fine)').matches){hero.addEventListener('pointermove',e=>{const img=hero.querySelector('img');if(img)img.style.transform=`scale(1.04) translate(${(e.clientX/innerWidth-.5)*10}px,${(e.clientY/innerHeight-.5)*8}px)`});hero.addEventListener('pointerleave',()=>{const img=hero.querySelector('img');if(img)img.style.transform='scale(1.02)'})}
   }
   // Remove terminal full stops from display copy without touching dates, URLs or code.
   document.querySelectorAll('h1,h2,h3,h4,p,.svc span,.cols p,.info p').forEach(el=>{
