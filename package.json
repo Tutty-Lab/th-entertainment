@@ -1,1 +1,1 @@
-{"name":"th-entertainment-preview","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs"}}
+{"name":"th-entertainment","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs"}}
