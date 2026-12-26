@@ -27,16 +27,15 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border
 header{--bg:#0A0A0B;--txt:#fff;--sub:rgba(255,255,255,.74);--mute:rgba(255,255,255,.6);--line:rgba(255,255,255,.16);color:#fff}header.solid{background:#0A0A0B}
 .nav{display:flex;align-items:center;gap:36px;height:76px}
 .nav .logo svg{height:28px;display:block}.logo svg{fill:var(--txt)}
-.nav ul{display:flex;gap:32px;list-style:none;margin-left:auto;font-size:12.5px;font-weight:600;letter-spacing:.14em}
-.nav ul a{color:var(--sub);transition:color .2s;position:relative}
-.nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--acc);transition:right .3s var(--ease)}
-.nav ul a:hover{color:var(--txt)}.nav ul a:hover:after{right:0}
-.lang{display:flex;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
+.nav ul{display:none;list-style:none}
+header.open{background:#0A0A0B}header.open .nav ul{display:flex;position:fixed;top:76px;left:0;right:0;max-height:calc(100dvh - 76px);overflow-y:auto;flex-direction:column;align-items:flex-start;gap:.5em;background:#0A0A0B;padding:clamp(20px,3vw,44px) max(48px,calc((100vw - 1320px)/2 + 48px)) clamp(36px,4.4vw,64px);font-size:clamp(26px,3vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.015em}
+.nav ul a{color:#fff;transition:color .2s}.nav ul:hover a{color:var(--mute)}.nav ul a:hover{color:#fff}
+.lang{display:flex;margin-left:auto;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
 .lang button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:2px}
 .lang button.on{color:var(--txt)}
-.burger{display:none;background:none;border:0;width:28px;height:20px;position:relative;cursor:pointer;margin-left:18px}
-.burger span{position:absolute;left:0;right:0;height:2px;background:var(--txt)}
-.burger span:nth-child(1){top:2px}.burger span:nth-child(2){bottom:2px;left:8px}
+.burger{background:none;border:0;width:44px;height:44px;position:relative;cursor:pointer;margin:0 -8px 0 -14px}
+.burger span{position:absolute;left:8px;right:8px;height:2px;background:var(--txt);transition:transform .35s var(--ease),left .35s var(--ease)}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){bottom:14px;left:16px}header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){left:8px;transform:translateY(-7px) rotate(-45deg)}
 
 /* greeting: the TH logo with ENTERTAINMENT under it, the 7 cities around it */
 .greet{--hs:clamp(24px,calc(20px + 1.2vw),44px);min-height:100svh;display:flex;flex-direction:column;padding-top:76px;position:relative;overflow:hidden}
@@ -179,9 +178,31 @@ h2{font-size:clamp(34px,4.6vw,64px);font-weight:900;letter-spacing:-.02em;line-h
 
 /* footer */
 footer{border-top:1px solid var(--line);padding-top:120px}
-.ft{margin-top:120px;padding:52px 0 44px;background:#0A0A0B;color:#fff}.fr{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}.fr svg{height:30px;fill:#fff}.fr nav{display:flex;gap:32px;font-size:14px;font-weight:600}.fr nav a:hover{text-decoration:underline;text-underline-offset:5px}.fs{margin-top:44px;font-size:13px;color:rgba(255,255,255,.62)}.fs i{font-style:normal}.mb{display:none}
-@media (max-width:767px){.ft{padding:44px 0 36px}.fr{flex-direction:column;align-items:flex-start}.fr nav{gap:26px}.fs{margin-top:36px;gap:14px}.fs i{display:none}.mb{display:inline}}
+.ft{margin-top:120px;padding:76px 0 44px;background:#0A0A0B;color:#fff}.fr{display:flex;justify-content:space-between;gap:24px 40px}
+.ft nav{display:flex}.ft nav a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:.07em}
+.fm{flex-direction:column;align-items:flex-start;gap:.42em;font-size:clamp(22px,2.4vw,38px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.fx{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:44px}.fx svg{display:block;height:clamp(110px,14.5vw,220px);fill:#fff}.fx nav{gap:clamp(24px,2.4vw,40px);font-size:clamp(16px,1.35vw,21px);font-weight:600}
+.fs{margin-top:72px;font-size:14px;color:rgba(255,255,255,.62)}
+@media (max-width:767px){.ft{padding:52px 0 34px}.fx svg{height:auto;width:min(41vw,170px)}.fm{gap:.62em}.fx{gap:24px}.fx nav{flex-direction:column;align-items:flex-end;gap:12px}.fs{flex-direction:column;margin-top:48px;gap:6px;font-size:13px}}
 .close{font-size:clamp(32px,5vw,72px);font-weight:900;line-height:.98;text-transform:uppercase;letter-spacing:-.025em;max-width:1000px}
+
+/* the figures, one at a time: arrows, a finger or a trackpad. --f = size on a computer, --n and --y = number and word on a phone */
+.figs{position:relative;margin-top:clamp(76px,10vw,150px);text-align:center;--p:max(136px,calc((100vw - 1320px)/2 + 48px));--c:calc(100vw - 2*var(--p))}
+.nums{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}.nums::-webkit-scrollbar{display:none}
+@media (min-width:601px){.nums{-webkit-mask:linear-gradient(90deg,#0000 calc(var(--p) - 48px),#000 calc(var(--p) - 14px) calc(100% - var(--p) + 14px),#0000 calc(100% - var(--p) + 48px));mask:linear-gradient(90deg,#0000 calc(var(--p) - 48px),#000 calc(var(--p) - 14px) calc(100% - var(--p) + 14px),#0000 calc(100% - var(--p) + 48px))}}
+.fig{flex:0 0 100%;padding:12px var(--p) 6px;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end}
+.figw{container-type:inline-size}
+.figh{font-size:var(--f);font-weight:600;line-height:.86;letter-spacing:-.06em;white-space:nowrap}
+.figh .n,.figh .y{display:inline-block;vertical-align:baseline}
+.figh .y:after{content:"";display:inline-block;width:.17em;height:.17em;margin-left:.07em;border-radius:50%;background:var(--acc)}
+.js .figh.rise .y:after{transform:scale(0)}.js .figh.rise.in .y:after{transform:none;transition:transform .9s var(--ease) 1s}
+.figl{font-size:clamp(19px,1.95vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.35;max-width:36em;margin:44px auto 0;text-wrap:balance}
+.figa{position:absolute;bottom:calc(var(--c)*.09 + 58px);left:calc(var(--p) - 100px);width:56px;height:56px;background:none;border:0;border-radius:12px;color:var(--txt);cursor:pointer;transition:opacity .3s}
+.figa+.figa{left:auto;right:calc(var(--p) - 100px)}.figa svg{height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.figa:hover{opacity:.5}.figa:disabled{opacity:.18;cursor:default}
+@media (max-width:999px){.figs{--p:84px}.figa{left:18px}.figa+.figa{right:18px}.fig{padding-top:10px;padding-bottom:4px}.figl{margin-top:32px}}
+@media (max-width:600px){.figs{--p:48px}.figa{left:3px;width:44px;height:44px;bottom:calc(var(--c)*.6 + 34px)}.figa+.figa{right:3px}.figa svg{height:24px}
+  .figh .n,.figh .y{display:block}.figh .n{font-size:var(--n);line-height:.8}.figh .y{font-size:var(--y);line-height:1}.figh .y{margin-top:.12em}.figl{font-size:clamp(14px,4.1vw,19px);margin-inline:-30px}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -190,8 +211,7 @@ footer{border-top:1px solid var(--line);padding-top:120px}
 
 @media (max-width:980px){
   .wrap{padding:0 22px}
-  .nav ul{display:none}.lang{margin-left:auto}.burger{display:block}
-  header.open{background:var(--bg);border-color:var(--line)}header.open .nav ul{display:flex;position:fixed;top:76px;left:0;right:0;flex-direction:column;background:var(--bg);padding:26px 22px 32px;gap:22px;border-bottom:1px solid var(--line);font-size:15px}
+  header.open .nav ul{padding-left:22px;padding-right:22px}
   section{padding:84px 0}
   .head{flex-direction:column;align-items:flex-start;margin-bottom:36px}
   .row{grid-template-columns:44px 1fr;padding:22px 0}.peek{display:none}
@@ -216,15 +236,15 @@ footer{border-top:1px solid var(--line);padding-top:120px}
   <div class="wrap nav">
     <a class="logo" href="#"><svg viewBox="33 33 966 634" role="img" aria-label="TH Entertainment"><path d="M33 61H688V238L520 321H514V240H33ZM262 281H456V667H262ZM814 33H999V667H815V403L516 539V362L814 217Z"/></svg></a>
     <ul>
-      <li><a href="#" data-vi="VỀ TH">ABOUT</a></li>
+      <li><a href="#about" data-vi="VỀ TH">ABOUT</a></li>
       <li><a href="#biz" data-vi="LĨNH VỰC">BUSINESS</a></li>
       <li><a href="#artists" data-vi="NGHỆ SĨ">ARTISTS</a></li>
       <li><a href="#schedule" data-vi="LỊCH DIỄN">SCHEDULE</a></li>
-      <li><a href="#" data-vi="TIN TỨC">NOTICE</a></li>
+      <li><a href="#journey" data-vi="TIN TỨC">NOTICE</a></li>
       <li><a href="#contact" data-vi="LIÊN HỆ">CONTACT</a></li>
     </ul>
     <div class="lang"><button class="on" data-l="en">EN</button>|<button data-l="vi">VI</button></div>
-    <button class="burger" aria-label="Menu"><span></span><span></span></button>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
@@ -279,7 +299,7 @@ footer{border-top:1px solid var(--line);padding-top:120px}
 </section>
 
 <!-- OUR NETWORK -->
-<section class="net">
+<section class="net" id="about">
   <div class="wrap">
       <div class="slogan">Where every night<br><em>feels like home</em></div>
     <div class="netgrid">
@@ -311,13 +331,23 @@ footer{border-top:1px solid var(--line);padding-top:120px}
 </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
     <div class="close">Music is the language<br>that connects us all.</div>
   </div>
-  <div class="ft"><div class="wrap">
-    <div class="fr"><svg viewBox="33 33 966 634" role="img" aria-label="TH Entertainment"><path d="M33 61H688V238L520 321H514V240H33ZM262 281H456V667H262ZM814 33H999V667H815V403L516 539V362L814 217Z"/></svg><nav aria-label="Follow TH"><a href="https://www.facebook.com/thentertainment1988" target="_blank" rel="noopener">Facebook</a><a href="#">TikTok</a><a href="#">Instagram</a></nav></div>
-    <div class="fr fs"><p>OX Club Prague, Francouzská 75/4, Prague<br class="mb"><i> · </i>WhatsApp +420 777 346 868</p><p>© 2026 TH ENTERTAINMENT</p></div>
+  <!-- FIGURES -->
+  <div class="figs">
+    <div class="nums" id="nums" tabindex="0" role="group" aria-label="TH in numbers">
+      <div class="fig" style="--f:25.6cqw;--n:98cqw;--y:35.6cqw"><div class="figw"><p class="figh"><span class="n">15</span> <span class="y">years</span></p></div><p class="figl" data-vi="kết nối con người qua âm nhạc và giải trí">of connecting people through entertainment</p></div>
+      <div class="fig" style="--f:19.2cqw;--n:52cqw;--y:31.3cqw"><div class="figw"><p class="figh"><span class="n">300</span> <span class="y">shows</span></p></div><p class="figl" data-vi="từ đêm club đến live concert">from club nights to live concerts</p></div>
+      <div class="fig" style="--f:19.2cqw;--n:98cqw;--y:21.7cqw"><div class="figw"><p class="figh"><span class="n">7</span> <span class="y">countries</span></p></div><p class="figl" data-vi="một khán giả, từ Praha đến Hà Nội">one crowd, from Praha to Hà Nội</p></div>
+      <div class="fig" style="--f:17.2cqw;--n:97cqw;--y:21cqw"><div class="figw"><p class="figh"><span class="n">10</span> <span class="y">industries</span></p></div><p class="figl" data-vi="một đội ngũ đứng sau tất cả">one team behind it all</p></div>
+    </div>
+    <button class="figa" data-d="-1" aria-label="Previous"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></button><button class="figa" data-d="1" aria-label="Next"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 1.5l6 6.5-6 6.5"/></svg></button>
+  </div>
+  <div class="ft" id="contact"><div class="wrap">
+    <div class="fr"><nav class="fm" aria-label="Pages"><a href="#about" data-vi="Về TH">About</a><a href="#biz" data-vi="Lĩnh vực">Business</a><a href="#artists" data-vi="Nghệ sĩ">Artists</a><a href="#schedule" data-vi="Lịch diễn">Schedule</a><a href="#journey" data-vi="Tin tức">Notice</a><a href="#contact" data-vi="Liên hệ">Contact</a></nav><div class="fx"><svg viewBox="33 33 966 634" role="img" aria-label="TH Entertainment"><path d="M33 61H688V238L520 321H514V240H33ZM262 281H456V667H262ZM814 33H999V667H815V403L516 539V362L814 217Z"/></svg><nav aria-label="Follow TH"><a href="https://www.facebook.com/thentertainment1988" target="_blank" rel="noopener">Facebook</a><a href="#">TikTok</a><a href="#">Instagram</a></nav></div></div>
+    <div class="fr fs"><p>© 2026 TH ENTERTAINMENT</p></div>
   </div></div>
 </footer>
 
@@ -403,9 +433,11 @@ setTimeout(()=>{go(0);auto()},still?0:1700);
 
 // header background after scroll
 const hd=document.getElementById("hd");
-document.querySelector(".burger").addEventListener("click",()=>hd.classList.toggle("open"));document.querySelectorAll(".nav ul a").forEach(a=>a.addEventListener("click",()=>hd.classList.remove("open")));
+const bg=document.querySelector(".burger"),menu=o=>{hd.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+bg.addEventListener("click",()=>menu(!hd.classList.contains("open")));document.querySelectorAll(".nav ul a").forEach(a=>a.addEventListener("click",()=>menu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&hd.classList.contains("open")){menu(false);bg.focus()}});addEventListener("pointerdown",e=>{if(!hd.contains(e.target))menu(false)});
 // the big logo has the first screen to itself; the header comes in when it is on its way out
-function bar(){const top=scrollY<innerHeight*.4;document.documentElement.classList.toggle("athero",top);hd.classList.toggle("solid",!top);if(top)hd.classList.remove("open")}
+function bar(){const top=scrollY<innerHeight*.4;document.documentElement.classList.toggle("athero",top);hd.classList.toggle("solid",!top);if(top)menu(false)}
 addEventListener("scroll",bar,{passive:true});addEventListener("resize",bar);bar();
 
 // greeting drifts up and fades as you scroll
@@ -448,6 +480,20 @@ if(!still){
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+// the figures: all four rise together, so the next one is never blank. Until someone touches them they move on
+// by themselves, to the right and back again, only while they are on screen
+(function(){const box=document.getElementById("nums"),sec=box.parentElement,[prev,next]=sec.querySelectorAll(".figa"),N=box.children.length;let k=0,dir=1,T=null,free=!still,over=false;
+  if(!still){const hs=[...box.querySelectorAll(".figh")],ls=[...box.querySelectorAll(".figl")];
+    hs.forEach(h=>{h._lines=["n","y"].map(c=>[h.querySelector("."+c).textContent,c]);h.setAttribute("role","text");h.setAttribute("aria-label",h._lines.map(l=>l[0]).join(" "));h.classList.add("rise");h.innerHTML=split(h._lines)});ls.forEach(l=>l.classList.add("tx"));
+    new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();hs.forEach(h=>reveal(h,h._lines,24));setTimeout(()=>ls.forEach(l=>{l.classList.add("in");setTimeout(()=>l.classList.remove("tx","in"),1050)}),350)},{threshold:.35}).observe(box)}
+  const show=()=>{k=Math.max(0,Math.min(N-1,Math.round(box.scrollLeft/box.clientWidth)));prev.disabled=k===0;next.disabled=k===N-1};
+  const go=i=>box.scrollTo({left:i*box.clientWidth,behavior:still?"auto":"smooth"}),stop=()=>{free=false;clearInterval(T)};
+  box.addEventListener("scroll",show,{passive:true});[prev,next].forEach(a=>a.addEventListener("click",()=>{stop();go(k+ +a.dataset.d)}));
+  box.addEventListener("pointerdown",stop);box.addEventListener("keydown",stop);box.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
+  sec.addEventListener("pointerenter",e=>{over=e.pointerType==="mouse"});sec.addEventListener("pointerleave",()=>over=false);
+  addEventListener("resize",()=>box.scrollTo({left:k*box.clientWidth,behavior:"auto"}));
+  new IntersectionObserver(e=>{clearInterval(T);if(e[0].isIntersecting&&free)T=setInterval(()=>{if(over||document.hidden)return;if(k+dir<0||k+dir>=N)dir=-dir;go(k+dir)},4600)},{threshold:.6}).observe(box);show()})();
 
 // what-we-do hover image
 const peek=document.getElementById("peek"),pimg=peek.querySelector("img");
