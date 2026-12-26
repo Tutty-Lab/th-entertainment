@@ -385,10 +385,10 @@ function frame(now){requestAnimationFrame(frame);if(scrollY>H)return;
     ctx.globalAlpha=k01(t,.6,1.4);ctx.drawImage(mask,rx,ry,rw,rh,rx/DPR,ry/DPR,rw/DPR,rh/DPR);ctx.globalAlpha=1}
   // 2. the dots and their names: Praha is black and the biggest, the others grey, black while they are on show
   ctx.font=`700 11px ${FONT}`;if("letterSpacing"in ctx)ctx.letterSpacing="2px";ctx.textBaseline="middle";
-  CITIES.forEach((c,i)=>{const[x,y]=P[i],ap=E3(k01(t,.1+i*.09,.7)),on=i===HOV;PR[i]+=((on?6:i?3.4:4.6)-PR[i])*.16;
-    ctx.fillStyle=on?`rgba(17,17,19,${ap})`:`rgba(150,150,156,${ap*.5})`;ctx.beginPath();ctx.arc(x,y,Math.max(.1,PR[i]*ap),0,7);ctx.fill();
+  CITIES.forEach((c,i)=>{const[x,y]=P[i],ap=E3(k01(t,.1+i*.09,.7)),on=i===HOV;PR[i]+=((i?(on?6:3.4):(NARROW?9:Math.min(17,Math.max(12,W*.0088)))+(on?1.5:0))-PR[i])*.16;
+    ctx.fillStyle=on||!i?`rgba(17,17,19,${ap})`:`rgba(150,150,156,${ap*.5})`;ctx.beginPath();ctx.arc(x,y,Math.max(.1,PR[i]*ap),0,7);ctx.fill();
     LA[i]+=((on?1:0)*ap-LA[i])*.16;if(LA[i]<.02)return;
-    const n=c.n.toUpperCase(),tt=TIMES[i]||"",wn=ctx.measureText(n).width,wt=ctx.measureText(tt).width,w=wn+10+wt,left=x+18+w>W-16||(!NARROW&&(i===3||i===4&&!FEW)),sx=left?x-16-w:x+16;
+    ctx.font=`700 ${i?11:14}px ${FONT}`;const n=c.n.toUpperCase(),tt=TIMES[i]||"",wn=ctx.measureText(n).width,wt=ctx.measureText(tt).width,w=wn+10+wt,gp=i?16:PR[0]+14,left=x+gp+2+w>W-16||(!NARROW&&(i===3||i===4&&!FEW)),sx=left?x-gp-w:x+gp;
     ctx.lineJoin="round";ctx.lineWidth=5;ctx.strokeStyle=`rgba(255,255,255,${LA[i]*.9})`;ctx.strokeText(n,sx,y);ctx.strokeText(tt,sx+wn+10,y);
     ctx.fillStyle=`rgba(17,17,19,${LA[i]})`;ctx.fillText(n,sx,y);ctx.fillStyle=`rgba(17,17,19,${LA[i]*.7})`;ctx.fillText(tt,sx+wn+10,y)});}
 function auto(){clearInterval(TIMER);if(!still)TIMER=setInterval(()=>{if(!hand||performance.now()-lastMove>6000){hand=false;go((CUR+1)%CITIES.length)}},5600)}
