@@ -223,7 +223,7 @@ footer{border-top:1px solid var(--line);padding-top:120px}
   footer{padding-top:84px}.ft{margin-top:84px}
 }
 @media (max-width:359px){h2{font-size:30px}}
-@media (max-width:767px){#biz{padding:60px 0}#biz h2{font-size:26px;line-height:1.05}#biz .head{gap:14px;margin-bottom:24px}#biz .row{grid-template-columns:22px 1fr;gap:10px;padding:13px 0}#biz .row .n{font-size:12px;letter-spacing:.04em}#biz .row .nm{font-size:clamp(13px,3.75vw,17px)}#biz .row .ds{display:none}}
+@media (max-width:767px){#biz{padding:60px 0}#biz h2{font-size:26px;line-height:1.05}#biz .head{gap:14px;margin-bottom:24px}#biz .row{grid-template-columns:48px 1fr;gap:0;padding:16px 0;line-height:1.5}#biz .row .n{font-size:13px;letter-spacing:.1em}#biz .row .nm{font-size:min(15px,4vw);letter-spacing:-.01em;text-wrap:balance}#biz .row .ds{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{transition:none!important;animation:none!important}
   header{transition:none!important}.rv{opacity:1;transform:none}
@@ -405,6 +405,13 @@ function reveal(el,lines,step=24){const tok=el._tok=(el._tok||0)+1,old=el.queryS
 function go(i){if(goT&&i===CUR)return;CUR=i;goT=performance.now();const x=CITIES[i],p=part(tm(x.tz)),q=p===3?"?":".";
   elH.lang=x.l;elH.setAttribute("aria-label",x.g[p]+" "+x.v+q);reveal(elH,[[x.g[p]],[x.v+q,"city"]])}
 function nearest(x,y,max){let b=-1,bd=max;P.forEach(([px,py],i)=>{const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;b=i}});return b}
+let TY=0;
+function praha(x,y,now){const w="PRAHA";if(!TY&&(now-T0)/1000>=(FULL?-.7:.9))TY=now;const k=still?5:TY?Math.min(5,1+Math.floor((now-TY)/150)):0;if(!k)return;
+  const fs=FULL&&W<760?16:Math.round(Math.min(22,Math.max(17,W*.0115))),sx=x+PR[0]+fs*.8;ctx.font=`800 ${fs}px ${FONT}`;
+  const draw=(t,a,b,o)=>{if(!FULL){ctx.lineJoin="round";ctx.lineWidth=5;ctx.strokeStyle=`rgba(255,255,255,${o*.9})`;ctx.strokeText(t,a,b)}ctx.fillStyle=`rgba(17,17,19,${o})`;ctx.fillText(t,a,b)};
+  draw(w.slice(0,k),sx,y+1,1);
+  if(!still&&now-TY<1500){ctx.fillStyle="#111113";ctx.fillRect(sx+ctx.measureText(w.slice(0,k)).width+1,y-fs*.52,2,fs*1.04)}
+  if(LA[0]>.02){const n=ctx.measureText(w).width;ctx.font=`700 ${Math.round(fs*.82)}px ${FONT}`;const tt=TIMES[0]||"",fit=sx+n+8+ctx.measureText(tt).width<W-14;if(!fit){ctx.lineJoin="round";ctx.lineWidth=7;ctx.strokeStyle=`rgba(233,233,237,${LA[0]})`;ctx.strokeText(tt,sx,y+fs*1.25)}draw(tt,fit?sx+n+8:sx,fit?y+1:y+fs*1.25,LA[0]*.7)}}
 function frame(now){requestAnimationFrame(frame);if(scrollY>H)return;
   const t=FULL?99:(now-T0)/1000;if(FULL&&!PR[0]){PR.fill(3.4);PR[0]=9}
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
@@ -420,10 +427,10 @@ function frame(now){requestAnimationFrame(frame);if(scrollY>H)return;
   ctx.font=`700 11px ${FONT}`;if("letterSpacing"in ctx)ctx.letterSpacing="2px";ctx.textBaseline="middle";
   CITIES.forEach((c,i)=>{const[x,y]=P[i],ap=E3(k01(t,.1+i*.09,.7)),on=i===HOV;PR[i]+=((i?(on?6:3.4):(NARROW?9:Math.min(17,Math.max(12,W*.0088)))+(on?1.5:0))-PR[i])*.16;
     ctx.fillStyle=on||!i?`rgba(17,17,19,${ap})`:FULL?`rgba(130,130,136,${ap*.75})`:`rgba(150,150,156,${ap*.5})`;ctx.beginPath();ctx.arc(x,y,Math.max(.1,PR[i]*ap),0,7);ctx.fill();
-    LA[i]+=((on?1:0)*ap-LA[i])*.16;if(LA[i]<.02)return;
+    LA[i]+=((on?1:0)*ap-LA[i])*.16;if(!i||LA[i]<.02)return;
     ctx.font=`700 ${i?11:14}px ${FONT}`;const n=c.n.toUpperCase(),tt=TIMES[i]||"",wn=ctx.measureText(n).width,wt=ctx.measureText(tt).width,w=wn+10+wt,gp=i?16:PR[0]+14,left=x+gp+2+w>W-16||(!NARROW&&(i===3||i===4&&!FEW)),sx=left?x-gp-w:x+gp;
     ctx.lineJoin="round";ctx.lineWidth=5;ctx.strokeStyle=`rgba(255,255,255,${LA[i]*.9})`;ctx.strokeText(n,sx,y);ctx.strokeText(tt,sx+wn+10,y);
-    ctx.fillStyle=`rgba(17,17,19,${LA[i]})`;ctx.fillText(n,sx,y);ctx.fillStyle=`rgba(17,17,19,${LA[i]*.7})`;ctx.fillText(tt,sx+wn+10,y)});}
+    ctx.fillStyle=`rgba(17,17,19,${LA[i]})`;ctx.fillText(n,sx,y);ctx.fillStyle=`rgba(17,17,19,${LA[i]*.7})`;ctx.fillText(tt,sx+wn+10,y)});praha(P[0][0],P[0][1],now)}
 function auto(){clearInterval(TIMER);if(!still)TIMER=setInterval(()=>{if(!hand||performance.now()-lastMove>6000){hand=false;go((CUR+1)%CITIES.length)}},5600)}
 greet.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const g=greet.getBoundingClientRect();mx=e.clientX-g.left;my=e.clientY-g.top;hand=true;lastMove=performance.now();
   const n=nearest(mx,my,26);HOV=n;clearTimeout(HT);greet.style.cursor=n>=0?"pointer":"";const i=nearest(mx,my,18);if(i>=0&&i!==CUR){go(i);auto()}});
