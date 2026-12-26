@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","outputDirectory":"public","cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/templates/:path*","destination":"/","permanent":false}]}
+{"buildCommand":"npm run build","outputDirectory":"public","cleanUrls":true,"trailingSlash":true,"redirects":[{"source":"/templates/(.*)","destination":"/","permanent":false}]}
