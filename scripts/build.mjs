@@ -1,4 +1,10 @@
-import {mkdir,cp,rm} from 'node:fs/promises';
-await rm('public',{recursive:true,force:true});await mkdir('public',{recursive:true});
-await cp('index.html','public/index.html');
-console.log('Built the homepage to public/');
+import { cp, mkdir, rm } from 'node:fs/promises';
+
+// index.html is the current homepage (v2), v3/index.html the white version under review at /v3/
+const pages = ['index.html', 'v3/index.html'];
+
+await rm('public', { recursive: true, force: true });
+for (const page of pages) {
+  await mkdir(`public/${page}`.replace(/\/[^/]*$/, ''), { recursive: true });
+  await cp(page, `public/${page}`);
+}
