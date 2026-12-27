@@ -1,8 +1,9 @@
 import { cp, mkdir, rm } from 'node:fs/promises';
 
 // index.html is the current homepage (v2), v3/index.html the white version under review at /v3/,
+// v4/index.html the version with the handwritten borderless across the photos at /v4/,
 // v5/index.html the version with BORDERLESS across the photo at /v5/
-const pages = ['index.html', 'v3/index.html', 'v5/index.html'];
+const pages = ['index.html', 'v3/index.html', 'v4/index.html', 'v5/index.html'];
 
 await rm('public', { recursive: true, force: true });
 for (const page of pages) {
